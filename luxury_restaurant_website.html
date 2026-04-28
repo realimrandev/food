@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumière — Fine Dining</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0F172A;--gold:#F59E0B;--red:#EF4444;--black:#020617;--white:#F8FAFC;
+  --gold2:#D97706;--gold-light:#FDE68A;--glass:rgba(15,23,42,0.7);
+  --glass2:rgba(245,158,11,0.08);--trans:all 0.4s cubic-bezier(0.23,1,0.32,1)
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--black);color:var(--white);font-family:'Jost',sans-serif;overflow-x:hidden;line-height:1.6}
+h1,h2,h3,.serif{font-family:'Playfair Display',serif}
+.italic{font-family:'Cormorant Garamond',serif;font-style:italic}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--black);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.8s ease,visibility 0.8s ease}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-ring{width:60px;height:60px;border:1px solid rgba(245,158,11,0.2);border-top:1px solid var(--gold);border-radius:50%;animation:spin 1.2s linear infinite;margin-bottom:24px}
+.loader-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;letter-spacing:4px;color:rgba(245,158,11,0.6);text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:72px;transition:var(--trans)}
+nav.scrolled{background:rgba(2,6,23,0.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(245,158,11,0.1);height:60px}
+.nav-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:var(--gold);letter-spacing:2px;cursor:pointer;text-decoration:none}
+.nav-logo span{font-style:italic;font-weight:400}
+.nav-links{display:flex;gap:36px;list-style:none;align-items:center}
+.nav-links a{color:rgba(248,250,252,0.7);font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:var(--trans);position:relative;padding-bottom:2px}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold);transition:var(--trans)}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:8px 20px;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:var(--trans);font-family:'Jost',sans-serif}
+.nav-cta:hover{background:var(--gold);color:var(--black)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:22px;height:1px;background:var(--gold);transition:var(--trans)}
+
+/* PAGES */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* HOME */
+.hero{height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.hero-bg{position:absolute;inset:0;background:
+  radial-gradient(ellipse at 20% 50%,rgba(245,158,11,0.06) 0%,transparent 60%),
+  radial-gradient(ellipse at 80% 20%,rgba(239,68,68,0.04) 0%,transparent 50%),
+  linear-gradient(180deg,rgba(2,6,23,0.3) 0%,rgba(2,6,23,0.6) 100%);
+  z-index:1}
+.hero-video-sim{position:absolute;inset:0;background:
+  url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=80') center/cover no-repeat;
+  animation:heroKen 20s ease-in-out infinite alternate}
+@keyframes heroKen{from{transform:scale(1.05) translateX(-2%)}to{transform:scale(1.1) translateX(2%)}}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 20px;animation:heroReveal 1.2s ease 0.5s both}
+@keyframes heroReveal{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.hero-badge{display:inline-block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:var(--gold);letter-spacing:4px;text-transform:uppercase;margin-bottom:24px;opacity:0;animation:fadeUp 0.8s ease 0.8s both}
+.hero h1{font-size:clamp(56px,8vw,96px);font-weight:700;line-height:1;margin-bottom:20px;opacity:0;animation:fadeUp 0.8s ease 1s both}
+.hero h1 em{font-style:italic;color:var(--gold);font-weight:400}
+.hero-sub{font-size:clamp(14px,2vw,17px);color:rgba(248,250,252,0.6);font-weight:300;letter-spacing:1px;max-width:480px;margin:0 auto 40px;opacity:0;animation:fadeUp 0.8s ease 1.2s both}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp 0.8s ease 1.4s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.btn-gold{background:var(--gold);color:var(--black);border:none;padding:14px 36px;font-size:12px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;font-weight:500;transition:var(--trans);position:relative;overflow:hidden}
+.btn-gold::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,0.2);transform:translateX(-100%);transition:var(--trans)}
+.btn-gold:hover::before{transform:translateX(0)}
+.btn-gold:hover{box-shadow:0 0 40px rgba(245,158,11,0.4)}
+.btn-outline{background:transparent;color:var(--white);border:1px solid rgba(248,250,252,0.3);padding:14px 36px;font-size:12px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;transition:var(--trans)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.scroll-indicator{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeUp 0.8s ease 1.8s both}
+.scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollPulse 1.5s ease infinite}
+@keyframes scrollPulse{0%,100%{opacity:0.3;transform:scaleY(0.8)}50%{opacity:1;transform:scaleY(1)}}
+.scroll-text{font-size:10px;letter-spacing:3px;color:rgba(245,158,11,0.5);text-transform:uppercase}
+
+/* SECTIONS */
+section{padding:100px 48px;max-width:1400px;margin:0 auto}
+.section-label{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:16px;display:block}
+.section-title{font-size:clamp(32px,4vw,52px);font-weight:600;line-height:1.1;margin-bottom:20px}
+.section-title em{color:var(--gold);font-style:italic;font-weight:400}
+.divider{width:60px;height:1px;background:var(--gold);margin:20px 0 40px}
+.divider.center{margin:20px auto 40px}
+.text-center{text-align:center}
+
+/* FEATURED DISHES */
+.dishes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:60px}
+.dish-card{background:rgba(15,23,42,0.6);border:1px solid rgba(245,158,11,0.1);overflow:hidden;position:relative;cursor:pointer;transition:var(--trans)}
+.dish-card:hover{border-color:rgba(245,158,11,0.4);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+.dish-img{height:220px;overflow:hidden;position:relative}
+.dish-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease}
+.dish-card:hover .dish-img img{transform:scale(1.08)}
+.dish-badge{position:absolute;top:16px;right:16px;background:var(--gold);color:var(--black);padding:4px 12px;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:500}
+.dish-info{padding:24px}
+.dish-cat{font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+.dish-name{font-size:20px;font-weight:600;margin-bottom:8px}
+.dish-desc{font-size:13px;color:rgba(248,250,252,0.5);line-height:1.7;margin-bottom:16px}
+.dish-footer{display:flex;justify-content:space-between;align-items:center}
+.dish-price{font-size:22px;font-weight:600;color:var(--gold)}
+.dish-add{width:36px;height:36px;border:1px solid rgba(245,158,11,0.3);background:transparent;color:var(--gold);font-size:20px;cursor:pointer;transition:var(--trans);display:flex;align-items:center;justify-content:center}
+.dish-add:hover{background:var(--gold);color:var(--black)}
+
+/* CTA BAND */
+.cta-band{background:linear-gradient(135deg,rgba(245,158,11,0.08) 0%,rgba(15,23,42,0.9) 50%,rgba(239,68,68,0.05) 100%);border-top:1px solid rgba(245,158,11,0.15);border-bottom:1px solid rgba(245,158,11,0.15);padding:80px 48px;text-align:center}
+.cta-band h2{font-size:clamp(28px,4vw,48px);margin-bottom:16px}
+.cta-band p{color:rgba(248,250,252,0.6);font-size:15px;margin-bottom:36px;max-width:500px;margin-left:auto;margin-right:auto}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-img-stack{position:relative;height:520px}
+.about-img-main{width:75%;height:420px;object-fit:cover;position:absolute;top:0;left:0}
+.about-img-accent{width:55%;height:280px;object-fit:cover;position:absolute;bottom:0;right:0;border:4px solid var(--black)}
+.about-gold-box{position:absolute;bottom:40px;left:-20px;background:var(--gold);padding:24px 28px;width:160px}
+.about-gold-box .num{font-size:42px;font-weight:700;color:var(--black);line-height:1;font-family:'Playfair Display',serif}
+.about-gold-box .label{font-size:11px;color:rgba(2,6,23,0.7);letter-spacing:2px;text-transform:uppercase}
+.chef-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.chef-card{text-align:center;padding:32px 20px;background:rgba(15,23,42,0.5);border:1px solid rgba(245,158,11,0.1);transition:var(--trans)}
+.chef-card:hover{border-color:rgba(245,158,11,0.3)}
+.chef-avatar{width:100px;height:100px;border-radius:50%;object-fit:cover;margin:0 auto 16px;border:2px solid rgba(245,158,11,0.3)}
+.chef-name{font-size:18px;font-weight:600;margin-bottom:4px}
+.chef-role{font-size:12px;color:var(--gold);letter-spacing:2px;text-transform:uppercase}
+.timeline{margin-top:60px;position:relative}
+.timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(245,158,11,0.2)}
+.timeline-item{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-bottom:48px;align-items:center}
+.timeline-item:nth-child(even) .tl-content{order:2}
+.timeline-item:nth-child(even) .tl-year{order:1;text-align:right}
+.tl-year{font-size:42px;font-weight:700;color:rgba(245,158,11,0.2);font-family:'Playfair Display',serif}
+.tl-content h4{font-size:16px;font-weight:600;margin-bottom:8px}
+.tl-content p{font-size:13px;color:rgba(248,250,252,0.5);line-height:1.7}
+
+/* MENU */
+.menu-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:48px;justify-content:center}
+.filter-btn{background:transparent;border:1px solid rgba(245,158,11,0.2);color:rgba(248,250,252,0.5);padding:8px 24px;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;transition:var(--trans)}
+.filter-btn:hover,.filter-btn.active{background:var(--gold);color:var(--black);border-color:var(--gold)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;background:rgba(245,158,11,0.05)}
+.menu-item{background:var(--black);padding:28px;display:flex;gap:16px;align-items:flex-start;transition:var(--trans)}
+.menu-item:hover{background:rgba(15,23,42,0.8)}
+.menu-item-img{width:80px;height:80px;object-fit:cover;flex-shrink:0}
+.menu-item-info{flex:1}
+.menu-item-name{font-size:16px;font-weight:600;margin-bottom:4px}
+.menu-item-desc{font-size:12px;color:rgba(248,250,252,0.45);line-height:1.6;margin-bottom:8px}
+.menu-item-footer{display:flex;justify-content:space-between;align-items:center}
+.menu-item-price{font-size:18px;color:var(--gold);font-weight:600}
+.menu-item-tag{font-size:9px;letter-spacing:2px;color:rgba(245,158,11,0.6);border:1px solid rgba(245,158,11,0.2);padding:3px 8px;text-transform:uppercase}
+
+/* RESERVATION */
+.res-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.res-info h3{font-size:22px;font-weight:600;margin-bottom:16px}
+.res-info p{font-size:14px;color:rgba(248,250,252,0.5);line-height:1.8;margin-bottom:24px}
+.res-hours{display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
+.res-hour-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(245,158,11,0.08)}
+.res-hour-row .day{font-size:13px;color:rgba(248,250,252,0.5)}
+.res-hour-row .time{font-size:13px;color:var(--white)}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(248,250,252,0.5);margin-bottom:8px}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:rgba(15,23,42,0.6);border:1px solid rgba(245,158,11,0.15);color:var(--white);padding:12px 16px;font-size:14px;font-family:'Jost',sans-serif;transition:var(--trans);outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold);background:rgba(15,23,42,0.9)}
+.form-group select option{background:var(--navy)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-success{background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);padding:20px;text-align:center;display:none}
+.form-success.show{display:block}
+
+/* GALLERY */
+.gallery-grid{columns:3;gap:16px;margin-top:40px}
+.gallery-item{break-inside:avoid;margin-bottom:16px;overflow:hidden;position:relative;cursor:pointer}
+.gallery-item img{width:100%;display:block;transition:transform 0.5s ease}
+.gallery-item:hover img{transform:scale(1.05)}
+.gallery-overlay{position:absolute;inset:0;background:rgba(2,6,23,0.7);opacity:0;transition:var(--trans);display:flex;align-items:center;justify-content:center}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-icon{font-size:32px;color:var(--gold)}
+.lightbox{position:fixed;inset:0;background:rgba(2,6,23,0.97);z-index:200;display:none;align-items:center;justify-content:center}
+.lightbox.open{display:flex}
+.lightbox img{max-width:90vw;max-height:85vh;object-fit:contain}
+.lightbox-close{position:absolute;top:24px;right:32px;font-size:32px;color:var(--white);cursor:pointer;opacity:0.6;transition:var(--trans)}
+.lightbox-close:hover{opacity:1;color:var(--gold)}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.contact-info-items{display:flex;flex-direction:column;gap:32px;margin-top:32px}
+.contact-item{display:flex;gap:20px;align-items:flex-start}
+.contact-icon{width:44px;height:44px;border:1px solid rgba(245,158,11,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+.contact-item-text h4{font-size:14px;font-weight:600;margin-bottom:4px}
+.contact-item-text p{font-size:13px;color:rgba(248,250,252,0.5);line-height:1.7}
+.map-placeholder{height:240px;background:rgba(15,23,42,0.8);border:1px solid rgba(245,158,11,0.1);display:flex;align-items:center;justify-content:center;margin-top:24px;position:relative;overflow:hidden}
+.map-placeholder::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(245,158,11,0.05) 0%,transparent 70%)}
+.map-text{text-align:center;z-index:1}
+.map-text p{font-size:13px;color:rgba(248,250,252,0.4);margin-top:8px}
+.social-links{display:flex;gap:12px;margin-top:32px}
+.social-link{width:40px;height:40px;border:1px solid rgba(245,158,11,0.2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--trans);font-size:14px;color:rgba(248,250,252,0.5);text-decoration:none}
+.social-link:hover{border-color:var(--gold);color:var(--gold);background:rgba(245,158,11,0.05)}
+
+/* BLOG */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:32px;margin-top:40px}
+.blog-card{background:rgba(15,23,42,0.5);border:1px solid rgba(245,158,11,0.08);overflow:hidden;cursor:pointer;transition:var(--trans)}
+.blog-card:hover{border-color:rgba(245,158,11,0.3);transform:translateY(-4px)}
+.blog-card-img{height:200px;overflow:hidden}
+.blog-card-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease}
+.blog-card:hover .blog-card-img img{transform:scale(1.05)}
+.blog-card-body{padding:24px}
+.blog-meta{display:flex;gap:16px;margin-bottom:12px;align-items:center}
+.blog-cat{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(245,158,11,0.3);padding:3px 8px}
+.blog-date{font-size:12px;color:rgba(248,250,252,0.4)}
+.blog-title{font-size:18px;font-weight:600;line-height:1.4;margin-bottom:8px}
+.blog-excerpt{font-size:13px;color:rgba(248,250,252,0.45);line-height:1.7;margin-bottom:16px}
+.blog-read{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+
+/* BLOG DETAIL */
+.blog-detail-hero{height:50vh;position:relative;overflow:hidden}
+.blog-detail-hero img{width:100%;height:100%;object-fit:cover}
+.blog-detail-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(2,6,23,0.3),rgba(2,6,23,0.8))}
+.blog-detail-hero-content{position:absolute;bottom:0;left:0;right:0;padding:48px;z-index:1}
+.blog-detail-body{max-width:800px;margin:60px auto;padding:0 48px}
+.blog-detail-body p{font-size:15px;color:rgba(248,250,252,0.7);line-height:1.9;margin-bottom:24px}
+.blog-detail-body h3{font-size:24px;font-weight:600;margin:40px 0 16px}
+.blog-detail-body blockquote{border-left:2px solid var(--gold);padding:16px 24px;margin:32px 0;background:rgba(245,158,11,0.03)}
+.blog-detail-body blockquote p{color:rgba(248,250,252,0.5);font-style:italic;font-size:17px}
+
+/* TESTIMONIALS */
+.testi-featured{background:rgba(15,23,42,0.7);border:1px solid rgba(245,158,11,0.15);padding:60px;text-align:center;position:relative;margin-bottom:48px}
+.testi-featured::before{content:'"';font-size:120px;line-height:0.5;color:rgba(245,158,11,0.08);font-family:'Playfair Display',serif;position:absolute;top:40px;left:40px}
+.testi-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;line-height:1.7;color:rgba(248,250,252,0.85);margin-bottom:32px;max-width:700px;margin-left:auto;margin-right:auto}
+.testi-author{display:flex;align-items:center;justify-content:center;gap:16px}
+.testi-avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid rgba(245,158,11,0.3)}
+.testi-name{font-size:14px;font-weight:500}
+.testi-title{font-size:12px;color:var(--gold);letter-spacing:1px}
+.testi-stars{color:var(--gold);font-size:14px;margin-bottom:4px}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testi-card{background:rgba(15,23,42,0.5);border:1px solid rgba(245,158,11,0.08);padding:28px;transition:var(--trans)}
+.testi-card:hover{border-color:rgba(245,158,11,0.25)}
+.testi-card-text{font-size:14px;color:rgba(248,250,252,0.55);line-height:1.7;margin-bottom:20px;font-style:italic}
+.testi-nav{display:flex;gap:8px;justify-content:center;margin-top:40px}
+.testi-dot{width:6px;height:6px;border-radius:50%;background:rgba(245,158,11,0.2);cursor:pointer;transition:var(--trans)}
+.testi-dot.active{background:var(--gold);width:24px;border-radius:3px}
+
+/* OFFERS */
+.offers-hero{background:linear-gradient(135deg,rgba(245,158,11,0.05),rgba(239,68,68,0.05));border:1px solid rgba(245,158,11,0.1);padding:60px;text-align:center;margin-bottom:60px;position:relative;overflow:hidden}
+.offers-hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at center,rgba(245,158,11,0.04) 0%,transparent 60%);animation:offersPulse 4s ease infinite}
+@keyframes offersPulse{0%,100%{transform:scale(0.9)}50%{transform:scale(1.1)}}
+.offers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;margin-bottom:80px}
+.offer-card{background:rgba(15,23,42,0.7);border:1px solid rgba(245,158,11,0.12);overflow:hidden;position:relative}
+.offer-ribbon{position:absolute;top:20px;left:-8px;background:var(--red);color:var(--white);padding:6px 20px;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.offer-ribbon::after{content:'';position:absolute;bottom:-8px;left:0;border:4px solid transparent;border-top:4px solid #991B1B;border-right:4px solid #991B1B}
+.offer-img{height:180px;overflow:hidden}
+.offer-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease}
+.offer-card:hover .offer-img img{transform:scale(1.05)}
+.offer-body{padding:24px}
+.offer-name{font-size:18px;font-weight:600;margin-bottom:8px}
+.offer-desc{font-size:13px;color:rgba(248,250,252,0.5);line-height:1.7;margin-bottom:16px}
+.offer-footer{display:flex;justify-content:space-between;align-items:center}
+.offer-price-block{display:flex;flex-direction:column}
+.offer-old-price{font-size:13px;color:rgba(248,250,252,0.3);text-decoration:line-through}
+.offer-new-price{font-size:22px;color:var(--gold);font-weight:600}
+.events-list{display:flex;flex-direction:column;gap:1px;background:rgba(245,158,11,0.06)}
+.event-item{background:var(--black);padding:28px 32px;display:grid;grid-template-columns:100px 1fr auto;gap:24px;align-items:center;transition:var(--trans)}
+.event-item:hover{background:rgba(15,23,42,0.8)}
+.event-date-block{text-align:center;border:1px solid rgba(245,158,11,0.2);padding:12px}
+.event-month{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.event-day{font-size:36px;font-weight:700;line-height:1;font-family:'Playfair Display',serif}
+.event-info h4{font-size:16px;font-weight:600;margin-bottom:4px}
+.event-info p{font-size:13px;color:rgba(248,250,252,0.45)}
+.event-tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(245,158,11,0.3);padding:6px 16px}
+
+/* FOOTER */
+footer{background:rgba(15,23,42,0.95);border-top:1px solid rgba(245,158,11,0.1);padding:60px 48px 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand p{font-size:13px;color:rgba(248,250,252,0.4);line-height:1.8;margin:16px 0 24px}
+.footer-title{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.footer-links{display:flex;flex-direction:column;gap:10px;list-style:none}
+.footer-links a{font-size:13px;color:rgba(248,250,252,0.4);text-decoration:none;transition:var(--trans);cursor:pointer}
+.footer-links a:hover{color:var(--gold)}
+.newsletter-form{display:flex;gap:0;margin-top:16px}
+.newsletter-input{flex:1;background:rgba(2,6,23,0.6);border:1px solid rgba(245,158,11,0.15);border-right:none;color:var(--white);padding:10px 14px;font-size:13px;font-family:'Jost',sans-serif;outline:none}
+.newsletter-input:focus{border-color:var(--gold)}
+.newsletter-btn{background:var(--gold);border:none;color:var(--black);padding:10px 16px;cursor:pointer;font-size:11px;font-weight:500;letter-spacing:1px;font-family:'Jost',sans-serif;transition:var(--trans);white-space:nowrap}
+.newsletter-btn:hover{background:var(--gold2)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:32px;border-top:1px solid rgba(245,158,11,0.08)}
+.footer-bottom p{font-size:12px;color:rgba(248,250,252,0.25)}
+
+/* MOBILE MENU */
+.mobile-menu{position:fixed;top:0;right:-100%;width:300px;height:100vh;background:rgba(2,6,23,0.98);backdrop-filter:blur(20px);border-left:1px solid rgba(245,158,11,0.1);z-index:200;padding:80px 40px 40px;transition:right 0.4s ease;display:flex;flex-direction:column;gap:24px}
+.mobile-menu.open{right:0}
+.mobile-menu a{color:rgba(248,250,252,0.7);font-size:16px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:var(--trans);cursor:pointer}
+.mobile-menu a:hover{color:var(--gold)}
+.mobile-close{position:absolute;top:24px;right:24px;font-size:24px;color:var(--gold);cursor:pointer;background:none;border:none}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:0 24px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  section{padding:60px 24px}
+  .about-grid{grid-template-columns:1fr}
+  .about-img-stack{height:340px}
+  .res-layout{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .gallery-grid{columns:2}
+  .testi-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .chef-cards{grid-template-columns:1fr}
+  .timeline::before{left:20px}
+  .timeline-item{grid-template-columns:1fr;gap:12px}
+  .timeline-item:nth-child(even) .tl-content,.timeline-item:nth-child(even) .tl-year{order:unset;text-align:left}
+  .event-item{grid-template-columns:80px 1fr;gap:16px}
+  .event-item .event-tag{display:none}
+}
+@media(max-width:600px){
+  .gallery-grid{columns:1}
+  .footer-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .hero-btns{flex-direction:column;align-items:center}
+  .cta-band{padding:60px 24px}
+  .testi-featured{padding:40px 24px}
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-ring"></div>
+  <div class="loader-text">Lumière</div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" onclick="navigate('home')">Lumi<span>ère</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="navigate('home')">Home</a></li>
+    <li><a onclick="navigate('about')">About</a></li>
+    <li><a onclick="navigate('menu')">Menu</a></li>
+    <li><a onclick="navigate('gallery')">Gallery</a></li>
+    <li><a onclick="navigate('testimonials')">Reviews</a></li>
+    <li><a onclick="navigate('blog')">Journal</a></li>
+    <li><a onclick="navigate('offers')">Events</a></li>
+    <li><a onclick="navigate('contact')">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="navigate('reservation')">Reserve</button>
+  <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMobile()">×</button>
+  <a onclick="navigate('home');toggleMobile()">Home</a>
+  <a onclick="navigate('about');toggleMobile()">About</a>
+  <a onclick="navigate('menu');toggleMobile()">Menu</a>
+  <a onclick="navigate('gallery');toggleMobile()">Gallery</a>
+  <a onclick="navigate('testimonials');toggleMobile()">Reviews</a>
+  <a onclick="navigate('blog');toggleMobile()">Journal</a>
+  <a onclick="navigate('offers');toggleMobile()">Events</a>
+  <a onclick="navigate('contact');toggleMobile()">Contact</a>
+  <a onclick="navigate('reservation');toggleMobile()" style="color:var(--gold)">Reserve a Table</a>
+</div>
+
+<!-- ===== HOME ===== -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-video-sim"></div>
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Est. 2009 · Paris & New York</div>
+      <h1>The Art of<br><em>Fine Dining</em></h1>
+      <p class="hero-sub">Where every dish is a canvas, and every evening a masterpiece crafted with passion.</p>
+      <div class="hero-btns">
+        <button class="btn-gold" onclick="navigate('menu')">Explore Our Menu</button>
+        <button class="btn-outline" onclick="navigate('reservation')">Reserve a Table</button>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span class="scroll-text">Scroll</span>
+    </div>
+  </div>
+
+  <!-- FEATURED -->
+  <section class="reveal">
+    <div class="text-center">
+      <span class="section-label">Signature Selections</span>
+      <h2 class="section-title">Our Featured <em>Creations</em></h2>
+      <div class="divider center"></div>
+    </div>
+    <div class="dishes-grid" id="featuredDishes"></div>
+    <div style="text-align:center;margin-top:48px">
+      <button class="btn-outline" onclick="navigate('menu')">View Full Menu →</button>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="cta-band">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:32px;max-width:900px;margin:0 auto 40px;text-align:center">
+      <div><div style="font-size:48px;font-weight:700;color:var(--gold);font-family:'Playfair Display',serif">15</div><div style="font-size:11px;letter-spacing:2px;color:rgba(248,250,252,0.4);text-transform:uppercase;margin-top:4px">Years of Excellence</div></div>
+      <div><div style="font-size:48px;font-weight:700;color:var(--gold);font-family:'Playfair Display',serif">3</div><div style="font-size:11px;letter-spacing:2px;color:rgba(248,250,252,0.4);text-transform:uppercase;margin-top:4px">Michelin Stars</div></div>
+      <div><div style="font-size:48px;font-weight:700;color:var(--gold);font-family:'Playfair Display',serif">80k</div><div style="font-size:11px;letter-spacing:2px;color:rgba(248,250,252,0.4);text-transform:uppercase;margin-top:4px">Happy Guests</div></div>
+      <div><div style="font-size:48px;font-weight:700;color:var(--gold);font-family:'Playfair Display',serif">42</div><div style="font-size:11px;letter-spacing:2px;color:rgba(248,250,252,0.4);text-transform:uppercase;margin-top:4px">Signature Dishes</div></div>
+    </div>
+    <h2 class="section-title">Reserve Your <em>Evening</em></h2>
+    <p>Exceptional dining awaits. Secure your table for an unforgettable experience.</p>
+    <button class="btn-gold" onclick="navigate('reservation')">Make a Reservation</button>
+  </div>
+
+  <!-- QUICK TESTIMONIAL -->
+  <section class="reveal" style="text-align:center">
+    <span class="section-label">Guest Voices</span>
+    <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(20px,3vw,32px);color:rgba(248,250,252,0.8);max-width:700px;margin:0 auto 24px;line-height:1.6">"An evening at Lumière is not just a meal — it is a choreography of flavors, art, and memory."</div>
+    <div style="font-size:12px;letter-spacing:2px;color:var(--gold)">— James Holloway, The Michelin Guide</div>
+    <div style="margin-top:32px"><button class="btn-outline" onclick="navigate('testimonials')">Read All Reviews →</button></div>
+  </section>
+
+  <footer id="mainFooter"></footer>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<div class="page" id="page-about">
+  <div style="height:72px"></div>
+  <section class="reveal">
+    <div class="about-grid">
+      <div class="about-img-stack">
+        <img class="about-img-main" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt="Restaurant interior">
+        <img class="about-img-accent" src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=400&q=80" alt="Plated dish">
+        <div class="about-gold-box">
+          <div class="num">15+</div>
+          <div class="label">Years of Craft</div>
+        </div>
+      </div>
+      <div>
+        <span class="section-label">Our Story</span>
+        <h2 class="section-title">Born from a <em>Passion</em> for Perfection</h2>
+        <div class="divider"></div>
+        <p style="font-size:15px;color:rgba(248,250,252,0.6);line-height:1.9;margin-bottom:20px">Lumière was born in 2009 in the heart of Paris from a singular vision: to elevate dining into pure art. Founder and Executive Chef Antoine Moreau believed that a meal could move people as deeply as music or painting.</p>
+        <p style="font-size:15px;color:rgba(248,250,252,0.6);line-height:1.9;margin-bottom:32px">From a 20-seat bistro on Rue du Faubourg to three Michelin-starred establishments across Paris and New York, the journey has been one of relentless pursuit of beauty on the plate.</p>
+        <button class="btn-gold" onclick="navigate('menu')">Discover Our Menu</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal" style="background:rgba(15,23,42,0.4);padding:80px 48px">
+    <div class="text-center">
+      <span class="section-label">The Team</span>
+      <h2 class="section-title">Masters of <em>Craft</em></h2>
+      <div class="divider center"></div>
+    </div>
+    <div class="chef-cards" id="chefCards"></div>
+  </section>
+
+  <section class="reveal" style="max-width:900px;margin:0 auto;padding:80px 48px">
+    <div class="text-center">
+      <span class="section-label">Our Journey</span>
+      <h2 class="section-title">A <em>Legacy</em> in the Making</h2>
+      <div class="divider center"></div>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <footer id="aboutFooter"></footer>
+</div>
+
+<!-- ===== MENU ===== -->
+<div class="page" id="page-menu">
+  <div style="height:72px"></div>
+  <section class="reveal">
+    <div class="text-center">
+      <span class="section-label">Culinary Journey</span>
+      <h2 class="section-title">Our <em>Menu</em></h2>
+      <div class="divider center"></div>
+      <p style="color:rgba(248,250,252,0.5);max-width:500px;margin:0 auto 48px">Every dish is composed from the finest seasonal ingredients, sourced from trusted artisans around the world.</p>
+    </div>
+    <div class="menu-filters" id="menuFilters"></div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+  <footer id="menuFooter"></footer>
+</div>
+
+<!-- ===== RESERVATION ===== -->
+<div class="page" id="page-reservation">
+  <div style="height:72px"></div>
+  <section class="reveal">
+    <div class="text-center" style="margin-bottom:60px">
+      <span class="section-label">Join Us</span>
+      <h2 class="section-title">Reserve Your <em>Table</em></h2>
+      <div class="divider center"></div>
+    </div>
+    <div class="res-layout">
+      <div class="res-info">
+        <h3>Dining Hours</h3>
+        <p>We'd be delighted to host you for an unforgettable evening. Reservations are recommended, especially for weekends and special occasions.</p>
+        <div class="res-hours">
+          <div class="res-hour-row"><span class="day">Monday – Tuesday</span><span class="time">Closed</span></div>
+          <div class="res-hour-row"><span class="day">Wednesday – Thursday</span><span class="time">6:00 PM – 10:30 PM</span></div>
+          <div class="res-hour-row"><span class="day">Friday – Saturday</span><span class="time">5:30 PM – 11:30 PM</span></div>
+          <div class="res-hour-row"><span class="day">Sunday</span><span class="time">5:00 PM – 10:00 PM</span></div>
+        </div>
+        <div style="background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.15);padding:24px;margin-top:16px">
+          <p style="font-size:13px;color:rgba(248,250,252,0.5);line-height:1.8">For large parties (8+) or private dining events, please contact us directly at <span style="color:var(--gold)">reservations@lumiere.com</span> or call <span style="color:var(--gold)">+1 212 555 0199</span></p>
+        </div>
+      </div>
+      <div>
+        <div class="form-success" id="resSuccess">
+          <div style="font-size:32px;margin-bottom:16px">✦</div>
+          <h3 style="font-size:22px;margin-bottom:8px">Reservation Confirmed</h3>
+          <p style="color:rgba(248,250,252,0.5);font-size:14px">Thank you for choosing Lumière. We will send a confirmation to your email shortly.</p>
+        </div>
+        <form id="resForm" onsubmit="submitReservation(event)">
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input type="text" placeholder="Antoine" required></div>
+            <div class="form-group"><label>Last Name</label><input type="text" placeholder="Moreau" required></div>
+          </div>
+          <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com" required></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+1 (555) 000-0000"></div>
+          <div class="form-row">
+            <div class="form-group"><label>Date</label><input type="date" required></div>
+            <div class="form-group"><label>Time</label>
+              <select required>
+                <option value="">Select time</option>
+                <option>5:30 PM</option><option>6:00 PM</option><option>6:30 PM</option>
+                <option>7:00 PM</option><option>7:30 PM</option><option>8:00 PM</option>
+                <option>8:30 PM</option><option>9:00 PM</option><option>9:30 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label>Number of Guests</label>
+            <select required>
+              <option value="">Select guests</option>
+              <option>1 Guest</option><option>2 Guests</option><option>3 Guests</option>
+              <option>4 Guests</option><option>5 Guests</option><option>6 Guests</option>
+              <option>7 Guests</option><option>8+ Guests (contact us)</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Special Requests</label><textarea placeholder="Dietary requirements, occasion, seating preferences..." rows="3" style="resize:none"></textarea></div>
+          <button type="submit" class="btn-gold" style="width:100%;padding:16px">Confirm Reservation</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <footer id="resFooter"></footer>
+</div>
+
+<!-- ===== GALLERY ===== -->
+<div class="page" id="page-gallery">
+  <div style="height:72px"></div>
+  <section class="reveal">
+    <div class="text-center">
+      <span class="section-label">Visual Stories</span>
+      <h2 class="section-title">Our <em>Gallery</em></h2>
+      <div class="divider center"></div>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">×</span>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+  <footer id="galleryFooter"></footer>
+</div>
+
+<!-- ===== CONTACT ===== -->
+<div class="page" id="page-contact">
+  <div style="height:72px"></div>
+  <section class="reveal">
+    <div class="text-center" style="margin-bottom:60px">
+      <span class="section-label">Get in Touch</span>
+      <h2 class="section-title">Find <em>Us</em></h2>
+      <div class="divider center"></div>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info-items">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div class="contact-item-text">
+              <h4>Our Address</h4>
+              <p>42 Avenue Montaigne, 75008 Paris<br>and 15 West 54th St, New York, NY 10019</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div class="contact-item-text">
+              <h4>Reservations</h4>
+              <p>Paris: +33 1 42 65 22 90<br>New York: +1 212 555 0199</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉</div>
+            <div class="contact-item-text">
+              <h4>Email Us</h4>
+              <p>reservations@lumiere.com<br>press@lumiere.com</p>
+            </div>
+          </div>
+        </div>
+        <div class="social-links" style="margin-top:32px">
+          <a class="social-link" title="Instagram">IG</a>
+          <a class="social-link" title="Facebook">FB</a>
+          <a class="social-link" title="Twitter">TW</a>
+          <a class="social-link" title="TripAdvisor">TA</a>
+        </div>
+        <div class="map-placeholder">
+          <div class="map-text">
+            <div style="font-size:32px">🗺</div>
+            <p>42 Avenue Montaigne · Paris · 75008</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <form onsubmit="submitContact(event)" id="contactForm">
+          <div class="form-row">
+            <div class="form-group"><label>Name</label><input type="text" placeholder="Your name" required></div>
+            <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com" required></div>
+          </div>
+          <div class="form-group"><label>Subject</label>
+            <select>
+              <option>General Inquiry</option>
+              <option>Private Events</option>
+              <option>Press & Media</option>
+              <option>Careers</option>
+              <option>Feedback</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Message</label><textarea placeholder="How can we help you?" rows="6" style="resize:none" required></textarea></div>
+          <button type="submit" class="btn-gold" style="width:100%;padding:14px">Send Message</button>
+        </form>
+        <div class="form-success" id="contactSuccess" style="margin-top:16px">
+          <div style="font-size:24px;margin-bottom:8px">✦</div>
+          <p style="font-size:14px">Your message has been received. We'll respond within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer id="contactFooter"></footer>
+</div>
+
+<!-- ===== BLOG ===== -->
+<div class="page" id="page-blog">
+  <div style="height:72px"></div>
+  <section class="reveal">
+    <div class="text-center">
+      <span class="section-label">Stories & Inspiration</span>
+      <h2 class="section-title">The Lumière <em>Journal</em></h2>
+      <div class="divider center"></div>
+    </div>
+    <div class="blog-grid" id="blogGrid"></div>
+  </section>
+  <footer id="blogFooter"></footer>
+</div>
+
+<!-- ===== BLOG DETAIL ===== -->
+<div class="page" id="page-blog-detail">
+  <div style="height:72px"></div>
+  <div class="blog-detail-hero">
+    <img id="bdHeroImg" src="" alt="">
+    <div class="blog-detail-hero-content">
+      <div style="margin-bottom:16px"><span id="bdCat" class="menu-item-tag"></span></div>
+      <h1 id="bdTitle" style="font-size:clamp(24px,4vw,48px);font-weight:600;max-width:700px;line-height:1.2"></h1>
+      <div style="margin-top:16px;font-size:13px;color:rgba(248,250,252,0.5)" id="bdMeta"></div>
+    </div>
+  </div>
+  <div class="blog-detail-body" id="bdBody"></div>
+  <section style="padding:40px 48px;text-align:center">
+    <button class="btn-outline" onclick="navigate('blog')">← Back to Journal</button>
+  </section>
+  <footer id="bdFooter"></footer>
+</div>
+
+<!-- ===== TESTIMONIALS ===== -->
+<div class="page" id="page-testimonials">
+  <div style="height:72px"></div>
+  <section class="reveal">
+    <div class="text-center">
+      <span class="section-label">Guest Experiences</span>
+      <h2 class="section-title">What Our <em>Guests</em> Say</h2>
+      <div class="divider center"></div>
+    </div>
+    <div class="testi-featured" id="testiFeatured"></div>
+    <div class="testi-grid" id="testiGrid"></div>
+    <div class="testi-nav" id="testiNav"></div>
+  </section>
+  <footer id="testiFooter"></footer>
+</div>
+
+<!-- ===== OFFERS ===== -->
+<div class="page" id="page-offers">
+  <div style="height:72px"></div>
+  <section class="reveal">
+    <div class="offers-hero">
+      <span class="section-label" style="position:relative;z-index:1">Limited Time</span>
+      <h2 class="section-title" style="position:relative;z-index:1">Exclusive <em>Offers</em> & Events</h2>
+      <div class="divider center" style="position:relative;z-index:1"></div>
+      <p style="color:rgba(248,250,252,0.5);font-size:14px;position:relative;z-index:1">Discover our curated seasonal offers and upcoming dining events at Lumière.</p>
+    </div>
+    <div class="text-center" style="margin-bottom:32px">
+      <span class="section-label">Current Promotions</span>
+      <h3 style="font-size:28px;font-weight:600">Special <em>Offers</em></h3>
+    </div>
+    <div class="offers-grid" id="offersGrid"></div>
+    <div class="text-center" style="margin-bottom:32px">
+      <span class="section-label">Upcoming Experiences</span>
+      <h3 style="font-size:28px;font-weight:600">Dining <em>Events</em></h3>
+      <div class="divider center"></div>
+    </div>
+    <div class="events-list" id="eventsList"></div>
+  </section>
+  <footer id="offersFooter"></footer>
+</div>
+
+<script>
+const DATA = {
+  menuItems:[
+    {id:1,name:"Foie Gras Torchon",cat:"Starters",price:42,desc:"Silky duck liver, Sauternes gelée, brioche toast, micro herbs",img:"https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=300&q=80",tag:"Signature"},
+    {id:2,name:"Burrata Royale",cat:"Starters",price:28,desc:"Puglia burrata, heritage tomatoes, 25-year balsamic, basil oil",img:"https://images.unsplash.com/photo-1547592166-23ac45744acd?w=300&q=80",tag:"Seasonal"},
+    {id:3,name:"Truffle Bisque",cat:"Starters",price:36,desc:"Black truffle velouté, crème fraîche, chives, sourdough crisp",img:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=300&q=80",tag:"Chef's Pick"},
+    {id:4,name:"Scallops Gratinée",cat:"Starters",price:38,desc:"Hand-dived scallops, champagne foam, oscietra caviar, dill",img:"https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=300&q=80",tag:"New"},
+    {id:5,name:"Wagyu Tenderloin",cat:"Mains",price:95,desc:"A5 Wagyu, bone marrow butter, truffle jus, pomme purée, seasonal greens",img:"https://images.unsplash.com/photo-1544025162-d76694265947?w=300&q=80",tag:"Signature"},
+    {id:6,name:"Lobster Thermidor",cat:"Mains",price:78,desc:"Whole Maine lobster, cognac cream sauce, gruyère, tarragon",img:"https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=300&q=80",tag:"Seasonal"},
+    {id:7,name:"Duck à l'Orange",cat:"Mains",price:56,desc:"Rohan duck breast, Grand Marnier glaze, turnip gratin, cherry jus",img:"https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=300&q=80",tag:"Classic"},
+    {id:8,name:"Sea Bass en Croûte",cat:"Mains",price:62,desc:"Chilean sea bass, saffron pastry, lobster bisque, fennel confit",img:"https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=300&q=80",tag:"Chef's Pick"},
+    {id:9,name:"Soufflé au Chocolat",cat:"Desserts",price:22,desc:"Valrhona chocolate soufflé, vanilla crème anglaise, cocoa nibs",img:"https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?w=300&q=80",tag:"Signature"},
+    {id:10,name:"Crème Brûlée",cat:"Desserts",price:18,desc:"Madagascar vanilla, caramelised sugar crust, seasonal berries",img:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=300&q=80",tag:"Classic"},
+    {id:11,name:"Mille-Feuille",cat:"Desserts",price:20,desc:"Caramelised puff pastry, champagne pastry cream, gold leaf",img:"https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=300&q=80",tag:"New"},
+    {id:12,name:"Tarte Tatin",cat:"Desserts",price:19,desc:"Caramelised apple, Calvados caramel, Normandy clotted cream",img:"https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=300&q=80",tag:"Seasonal"},
+  ],
+  chefs:[
+    {name:"Antoine Moreau",role:"Executive Chef & Founder",img:"https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=200&q=80"},
+    {name:"Isabelle Fontaine",role:"Pastry Chef",img:"https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=200&q=80"},
+    {name:"Marco Bellini",role:"Sous Chef",img:"https://images.unsplash.com/photo-1583394293214-5ef75d3a5c3f?w=200&q=80"},
+  ],
+  timeline:[
+    {year:2009,title:"The Beginning",desc:"Antoine Moreau opens a 20-seat bistro in Paris's 8th arrondissement with a single tasting menu."},
+    {year:2012,title:"First Michelin Star",desc:"Lumière receives its inaugural Michelin star, putting it firmly on the global fine-dining map."},
+    {year:2015,title:"Second Star",desc:"A second Michelin star arrives, cementing the restaurant's reputation for innovation and artistry."},
+    {year:2018,title:"New York Opens",desc:"Lumière expands to Manhattan's Midtown, bringing French excellence to a new audience."},
+    {year:2021,title:"Third Star",desc:"The coveted third Michelin star is awarded — the pinnacle of culinary recognition in France."},
+    {year:2024,title:"The Future",desc:"A new dining room and chef's table experience launch, redefining the boundaries of fine dining once more."},
+  ],
+  gallery:[
+    "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80",
+    "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80",
+    "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=600&q=80",
+    "https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=600&q=80",
+    "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80",
+    "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=80",
+    "https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=600&q=80",
+    "https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=600&q=80",
+    "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80",
+  ],
+  testimonials:[
+    {name:"James Holloway",title:"The Michelin Guide",text:"An evening at Lumière is not merely a dinner — it is a carefully orchestrated emotional journey through taste, memory, and beauty. The finest restaurant experience I have had in a decade.",avatar:"https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&q=80",stars:5},
+    {name:"Sophie Laurent",title:"Le Monde Cuisine",text:"Every element of the tasting menu revealed a new facet of Antoine's philosophy: season, terroir, and emotion made edible. A masterclass in restraint and precision.",avatar:"https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&q=80",stars:5},
+    {name:"David Chen",title:"NYC Food Critic",text:"The wagyu tenderloin alone justifies the trip from New York to Paris. But what lingers is the warmth — the service, the light, the sense that you are the only guest in the room.",avatar:"https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=100&q=80",stars:5},
+    {name:"Clara Voss",title:"Travel + Leisure",text:"Lumière is the restaurant I recommend without hesitation to anyone seeking an experience that transcends the meal itself.",avatar:"https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&q=80",stars:5},
+    {name:"Rafael Santos",title:"World's 50 Best",text:"Three Michelin stars well deserved. The bread alone made me emotional.",avatar:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80",stars:5},
+    {name:"Emily Chen",title:"Vogue Living",text:"The most beautiful dining room in Paris, and the food matches the setting in every conceivable way.",avatar:"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80",stars:5},
+  ],
+  blogs:[
+    {id:1,cat:"Philosophy",title:"The Language of Seasons: How We Let Nature Write Our Menu",date:"March 2025",excerpt:"Antoine Moreau on the discipline of seasonal cooking and why the best dishes are sometimes discovered at the farmers' market at dawn.",img:"https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=600&q=80"},
+    {id:2,cat:"Technique",title:"Mastering the French Mother Sauces in a Modern Kitchen",date:"February 2025",excerpt:"Sous chef Marco Bellini revisits classical technique and explains why understanding béchamel is the first step to culinary freedom.",img:"https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=600&q=80"},
+    {id:3,cat:"Culture",title:"The Art of Table Setting: More Than Silverware and Candlelight",date:"January 2025",excerpt:"How the table itself becomes a canvas — from linen selection to the exact angle of a water glass. Our dining room manager reveals all.",img:"https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80"},
+    {id:4,cat:"Ingredients",title:"Truffle Season: A Love Letter to the Black Diamond of Périgord",date:"December 2024",excerpt:"The short, precious truffle season defines our winter menu. We explore the provenance, preparation, and sheer magic of this extraordinary ingredient.",img:"https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=80"},
+    {id:5,cat:"Wine",title:"Pairing Notes: Building the Perfect Wine Journey Through Our Menu",date:"November 2024",excerpt:"Our sommelier Emile Bouchard shares the philosophy behind the wine programme at Lumière — and why the best pairing is often unexpected.",img:"https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80"},
+    {id:6,cat:"Events",title:"A Night at the Chef's Table: Behind the Pass at Lumière",date:"October 2024",excerpt:"What does it feel like to dine inside the kitchen? We document an extraordinary evening for six guests who joined us behind the scenes.",img:"https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=600&q=80"},
+  ],
+  offers:[
+    {name:"Winter Tasting Menu",desc:"Seven courses curated by Chef Moreau, celebrating the season's finest produce with two glasses of paired wine.",oldPrice:220,price:185,img:"https://images.unsplash.com/photo-1544025162-d76694265947?w=400&q=80",ribbon:"Save 16%"},
+    {name:"Lovers' Evening",desc:"A romantic four-course dinner for two with Champagne on arrival and a rose petal dessert platter.",oldPrice:280,price:230,img:"https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80",ribbon:"Valentine's"},
+    {name:"Sunday Brunch",desc:"Our legendary brunch — three courses, unlimited Champagne mimosas, and live jazz every Sunday noon to 3pm.",oldPrice:120,price:95,img:"https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&q=80",ribbon:"Weekend Only"},
+    {name:"Chef's Table Experience",desc:"Six guests, one private kitchen table, an eight-course bespoke menu by Chef Moreau himself. Truly unforgettable.",oldPrice:450,price:380,img:"https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=400&q=80",ribbon:"Limited"},
+  ],
+  events:[
+    {month:"MAY",day:14,title:"Spring Harvest Dinner",desc:"A collaborative five-course celebration of Provençal spring produce with guest chef Léa Renard.",tag:"Ticketed"},
+    {month:"MAY",day:21,title:"Champagne Masterclass",desc:"Join our sommelier Emile Bouchard for an intimate exploration of the Champagne region's finest houses.",tag:"Workshop"},
+    {month:"JUN",day:3,title:"Midsummer Night's Feast",desc:"An outdoor candlelit dinner in our Paris courtyard — eight courses, live string quartet, fireworks at midnight.",tag:"Special"},
+    {month:"JUN",day:18,title:"Truffles & Jazz Evening",desc:"A late-night menu centred entirely on the black truffle, accompanied by a live jazz trio from Paris.",tag:"Seasonal"},
+    {month:"JUL",day:4,title:"Bastille Day Celebration",desc:"A patriotic seven-course all-French menu with a curated selection of biodynamic wines from across France.",tag:"Holiday"},
+  ]
+};
+
+let currentPage='home';
+let activeFilter='All';
+let currentTestiPage=0;
+
+function navigate(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  currentPage=page;
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(initPage,50);
+}
+
+function initPage(){
+  const p=currentPage;
+  if(p==='home')initHome();
+  if(p==='about')initAbout();
+  if(p==='menu')initMenu();
+  if(p==='gallery')initGallery();
+  if(p==='testimonials')initTestimonials();
+  if(p==='blog')initBlog();
+  if(p==='offers')initOffers();
+  renderFooterIn(p);
+  initReveal();
+}
+
+function footerHTML(){
+  return`<div style="background:rgba(15,23,42,0.95);border-top:1px solid rgba(245,158,11,0.1);padding:60px 48px 32px">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="font-size:26px;display:inline-block;margin-bottom:12px">Lumi<span style="font-style:italic;font-weight:400">ère</span></div>
+      <p>A celebration of French culinary art. Three Michelin stars. Two cities. One uncompromising vision.</p>
+      <div class="social-links">
+        <a class="social-link">IG</a><a class="social-link">FB</a><a class="social-link">TW</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Navigate</div>
+      <ul class="footer-links">
+        <li><a onclick="navigate('home')">Home</a></li>
+        <li><a onclick="navigate('about')">About</a></li>
+        <li><a onclick="navigate('menu')">Menu</a></li>
+        <li><a onclick="navigate('gallery')">Gallery</a></li>
+        <li><a onclick="navigate('offers')">Events</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Dine With Us</div>
+      <ul class="footer-links">
+        <li><a onclick="navigate('reservation')">Reservations</a></li>
+        <li><a onclick="navigate('testimonials')">Reviews</a></li>
+        <li><a onclick="navigate('blog')">Journal</a></li>
+        <li><a onclick="navigate('contact')">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Newsletter</div>
+      <p style="font-size:13px;color:rgba(248,250,252,0.4);margin-bottom:16px;line-height:1.7">Join our table for seasonal menus, events, and private offers.</p>
+      <div class="newsletter-form">
+        <input class="newsletter-input" type="email" placeholder="your@email.com">
+        <button class="newsletter-btn" onclick="alert('Thank you for subscribing!')">Join</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Lumière Restaurant Group. All rights reserved.</p>
+    <p>Paris · New York · Three Michelin Stars</p>
+  </div>
+</div>`}
+
+function renderFooterIn(page){
+  const footerIds={home:'mainFooter',about:'aboutFooter',menu:'menuFooter',reservation:'resFooter',gallery:'galleryFooter',contact:'contactFooter',blog:'blogFooter','blog-detail':'bdFooter',testimonials:'testiFooter',offers:'offersFooter'};
+  const id=footerIds[page];
+  if(id&&document.getElementById(id))document.getElementById(id).innerHTML=footerHTML();
+}
+
+function initHome(){
+  const f=document.getElementById('featuredDishes');
+  if(!f||f.children.length>0)return;
+  const featured=DATA.menuItems.slice(0,4);
+  f.innerHTML=featured.map(d=>`<div class="dish-card reveal">
+    <div class="dish-img"><img src="${d.img}" alt="${d.name}" loading="lazy"><div class="dish-badge">${d.tag}</div></div>
+    <div class="dish-info">
+      <div class="dish-cat">${d.cat}</div>
+      <div class="dish-name">${d.name}</div>
+      <div class="dish-desc">${d.desc}</div>
+      <div class="dish-footer">
+        <span class="dish-price">$${d.price}</span>
+        <button class="dish-add" onclick="navigate('reservation')">+</button>
+      </div>
+    </div>
+  </div>`).join('')}
+
+function initAbout(){
+  const cc=document.getElementById('chefCards');
+  if(cc&&!cc.children.length)cc.innerHTML=DATA.chefs.map(c=>`<div class="chef-card reveal">
+    <img class="chef-avatar" src="${c.img}" alt="${c.name}">
+    <div class="chef-name">${c.name}</div>
+    <div class="chef-role">${c.role}</div>
+  </div>`).join('');
+  const tl=document.getElementById('timeline');
+  if(tl&&!tl.children.length)tl.innerHTML=DATA.timeline.map(t=>`<div class="timeline-item reveal">
+    <div class="tl-year">${t.year}</div>
+    <div class="tl-content"><h4>${t.title}</h4><p>${t.desc}</p></div>
+  </div>`).join('')}
+
+function initMenu(){
+  const cats=['All','Starters','Mains','Desserts'];
+  const mf=document.getElementById('menuFilters');
+  if(mf&&!mf.children.length)mf.innerHTML=cats.map(c=>`<button class="filter-btn${c==='All'?'  active':''}" onclick="filterMenu('${c}',this)">${c}</button>`).join('');
+  renderMenu('All')}
+
+function filterMenu(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu(cat)}
+
+function renderMenu(cat){
+  const mg=document.getElementById('menuGrid');
+  if(!mg)return;
+  const items=cat==='All'?DATA.menuItems:DATA.menuItems.filter(i=>i.cat===cat);
+  mg.innerHTML=items.map(i=>`<div class="menu-item reveal">
+    <img class="menu-item-img" src="${i.img}" alt="${i.name}" loading="lazy">
+    <div class="menu-item-info">
+      <div class="menu-item-name">${i.name}</div>
+      <div class="menu-item-desc">${i.desc}</div>
+      <div class="menu-item-footer">
+        <span class="menu-item-price">$${i.price}</span>
+        <span class="menu-item-tag">${i.tag}</span>
+      </div>
+    </div>
+  </div>`).join('')}
+
+function initGallery(){
+  const gg=document.getElementById('galleryGrid');
+  if(!gg||gg.children.length>0)return;
+  gg.innerHTML=DATA.gallery.map(url=>`<div class="gallery-item reveal" onclick="openLightbox('${url}')">
+    <img src="${url}" alt="Gallery" loading="lazy">
+    <div class="gallery-overlay"><span class="gallery-icon">⊕</span></div>
+  </div>`).join('')}
+
+function openLightbox(src){
+  document.getElementById('lightboxImg').src=src;
+  document.getElementById('lightbox').classList.add('open')}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open')}
+
+function initTestimonials(){
+  const tg=document.getElementById('testiGrid');
+  const tf=document.getElementById('testiFeatured');
+  const tn=document.getElementById('testiNav');
+  if(!tf||tf.children.length>0)return;
+  const feat=DATA.testimonials[0];
+  tf.innerHTML=`<div class="testi-stars">${'★'.repeat(feat.stars)}</div>
+    <div class="testi-text">${feat.text}</div>
+    <div class="testi-author">
+      <img class="testi-avatar" src="${feat.avatar}" alt="${feat.name}">
+      <div><div class="testi-name">${feat.name}</div><div class="testi-title">${feat.title}</div></div>
+    </div>`;
+  if(tg)tg.innerHTML=DATA.testimonials.slice(1).map(t=>`<div class="testi-card reveal">
+    <div class="testi-stars">${'★'.repeat(t.stars)}</div>
+    <div class="testi-card-text">"${t.text}"</div>
+    <div class="testi-author">
+      <img class="testi-avatar" src="${t.avatar}" alt="${t.name}" style="width:40px;height:40px">
+      <div><div class="testi-name" style="font-size:13px">${t.name}</div><div class="testi-title" style="font-size:11px">${t.title}</div></div>
+    </div>
+  </div>`).join('');
+  if(tn)tn.innerHTML=DATA.testimonials.map((_,i)=>`<div class="testi-dot${i===0?' active':''}" onclick="testiDot(${i},this)"></div>`).join('')}
+
+function testiDot(i,el){
+  document.querySelectorAll('.testi-dot').forEach(d=>d.classList.remove('active'));
+  el.classList.add('active')}
+
+function initBlog(){
+  const bg=document.getElementById('blogGrid');
+  if(!bg||bg.children.length>0)return;
+  bg.innerHTML=DATA.blogs.map(b=>`<div class="blog-card reveal" onclick="openBlog(${b.id})">
+    <div class="blog-card-img"><img src="${b.img}" alt="${b.title}" loading="lazy"></div>
+    <div class="blog-card-body">
+      <div class="blog-meta"><span class="blog-cat">${b.cat}</span><span class="blog-date">${b.date}</span></div>
+      <div class="blog-title">${b.title}</div>
+      <div class="blog-excerpt">${b.excerpt}</div>
+      <div class="blog-read">Read Article →</div>
+    </div>
+  </div>`).join('')}
+
+function openBlog(id){
+  const b=DATA.blogs.find(x=>x.id===id);
+  if(!b)return;
+  document.getElementById('bdHeroImg').src=b.img;
+  document.getElementById('bdCat').textContent=b.cat;
+  document.getElementById('bdTitle').textContent=b.title;
+  document.getElementById('bdMeta').textContent=`${b.date} · By Lumière Editorial Team · 8 min read`;
+  document.getElementById('bdBody').innerHTML=`
+    <p>${b.excerpt}</p>
+    <p>At Lumière, the journey begins long before the first ingredient arrives in the kitchen. It begins with a conversation — between chef and farmer, between tradition and innovation, between what the season offers and what the imagination demands. This is the foundation of our culinary philosophy.</p>
+    <h3>The Discipline of Restraint</h3>
+    <p>There is a temptation, particularly in ambitious kitchens, to add. To layer flavour upon flavour, technique upon technique, until the plate becomes a statement of complexity rather than a gift of clarity. Chef Moreau learned early that the hardest skill in cooking is not creating flavour, but editing it.</p>
+    <blockquote><p>"The dish is finished not when there is nothing left to add, but when there is nothing left to remove." — Antoine Moreau</p></blockquote>
+    <p>This philosophy manifests in every element of our tasting menu. Each course is designed to illuminate a single idea — a season, an ingredient, a memory — with precision and without distraction. The result is food that asks you to slow down, pay attention, and feel something.</p>
+    <h3>What Comes Next</h3>
+    <p>The evolving menu at Lumière is never static. As the seasons turn, so do our preparations, our suppliers, and our inspirations. We invite you to join us and experience the living, breathing world of fine dining at its most honest and beautiful.</p>`;
+  navigate('blog-detail')}
+
+function initOffers(){
+  const og=document.getElementById('offersGrid');
+  const el=document.getElementById('eventsList');
+  if(og&&!og.children.length)og.innerHTML=DATA.offers.map(o=>`<div class="offer-card reveal">
+    <div class="offer-ribbon">${o.ribbon}</div>
+    <div class="offer-img"><img src="${o.img}" alt="${o.name}" loading="lazy"></div>
+    <div class="offer-body">
+      <div class="offer-name">${o.name}</div>
+      <div class="offer-desc">${o.desc}</div>
+      <div class="offer-footer">
+        <div class="offer-price-block">
+          <span class="offer-old-price">Was $${o.oldPrice}</span>
+          <span class="offer-new-price">$${o.price}</span>
+        </div>
+        <button class="btn-gold" style="padding:10px 20px;font-size:10px" onclick="navigate('reservation')">Book Now</button>
+      </div>
+    </div>
+  </div>`).join('');
+  if(el&&!el.children.length)el.innerHTML=DATA.events.map(e=>`<div class="event-item reveal">
+    <div class="event-date-block">
+      <div class="event-month">${e.month}</div>
+      <div class="event-day">${e.day}</div>
+    </div>
+    <div class="event-info">
+      <h4>${e.title}</h4>
+      <p>${e.desc}</p>
+    </div>
+    <span class="event-tag">${e.tag}</span>
+  </div>`).join('')}
+
+function submitReservation(e){
+  e.preventDefault();
+  document.getElementById('resForm').style.display='none';
+  document.getElementById('resSuccess').classList.add('show')}
+
+function submitContact(e){
+  e.preventDefault();
+  document.getElementById('contactForm').style.display='none';
+  document.getElementById('contactSuccess').classList.add('show')}
+
+function toggleMobile(){
+  document.getElementById('mobileMenu').classList.toggle('open')}
+
+function initReveal(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');obs.unobserve(en.target)}})
+  },{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el))}
+
+window.addEventListener('scroll',()=>{
+  const nb=document.getElementById('navbar');
+  if(window.scrollY>60)nb.classList.add('scrolled');
+  else nb.classList.remove('scrolled')});
+
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('loader').classList.add('done');
+    initPage();
+    renderFooterIn('home');
+  },1400)});
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
+</script>
+</body>
+</html>
